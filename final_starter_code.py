@@ -215,7 +215,7 @@ class BudgetTracker:
         than one on the same date).
         """
         sorted_transactions = list(self.transactions)
-        sorted_transactions.sort(key=self.helper_date)
+        sorted_transactions.sort(key=lambda t: self.helper_date(t.date))
         target_date_tuple = self.helper_date(target_date)
         return self.binary_search_by_date(sorted_transactions, target_date, 0, len(sorted_transactions) - 1)
         
